@@ -38,7 +38,7 @@
 - **Maps to:** AC-2
 - **Steps:**
   1. Delete any existing TS build outputs (if any).
-  2. Run the typecheck script.
+  2. Run the type-check script.
   3. Inspect repo for new `.js` outputs under `packages/task-search-ui`.
 - **Expected:** No new `.js`/`.d.ts` files are generated; command exits 0 when no TS errors.
 
@@ -46,7 +46,7 @@
 - **Maps to:** AC-3
 - **Steps:**
   1. Introduce a deliberate TS type error in a local working copy (do not commit).
-  2. Run the typecheck script.
+  2. Run the type-check script.
 - **Expected:** Command exits non-zero and prints TS error details.
 
 ### TC-4: noImplicitAny enforcement
@@ -54,7 +54,7 @@
 - **Steps:**
   1. Confirm `noImplicitAny` is set in the tsconfig used by the script (or inherited).
   2. Introduce an implicit `any` (e.g., untyped function param) locally.
-  3. Run the typecheck script.
+  3. Run the type-check script.
 - **Expected:** Compilation fails with an implicit any-related error.
 
 ### TC-5: Documentation verification
