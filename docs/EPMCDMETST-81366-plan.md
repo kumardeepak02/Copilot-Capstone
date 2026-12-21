@@ -35,13 +35,13 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 - Package manager: use the existing repo convention (TBD during implementation; do not introduce a new package manager).
 
 ## 3) Approach / High-level Design
-1. Add a package script (preferred) and/or root-level script to execute TypeScript typecheck:
-   - `tsc -p packages/task-search-ui/tsconfig.json --noEmit`
+1. Add a package script (preferred) and/or root-level script to execute TypeScript type-check:
+   - Run from within `packages/task-search-ui`: `tsc -p tsconfig.json --noEmit`
 2. Ensure TS config enforces `noImplicitAny: true`:
    - If already set, leave as-is.
    - If absent, add it explicitly.
 3. Add docs entry in `README.md` (or existing docs location) explaining:
-   - How to run the typecheck
+   - How to run the type-check
    - What success/failure looks like
 
 ## 4) Work Breakdown Structure (WBS)
@@ -49,9 +49,9 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 ### Dev tasks
 1. **Discover existing scripts and TS config**
    - Inspect `package.json` (root + `packages/task-search-ui`) and `tsconfig.json`.
-2. **Add typecheck script**
-   - Add `typecheck` script to the most appropriate `package.json` (package-level preferred for targeted scope).
-   - Ensure it runs `tsc --noEmit` against the UI TS config.
+2. **Add type-check script**
+   - Add `type-check` script to the most appropriate `package.json` (package-level preferred for targeted scope).
+   - Ensure it runs `tsc -p tsconfig.json --noEmit` from within `packages/task-search-ui`.
 3. **Enforce `noImplicitAny`**
    - Confirm `noImplicitAny` effective.
    - Update config only if required.
@@ -62,6 +62,7 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 - Verify script behavior:
   - Passes when types are correct.
   - Fails (non-zero) when a deliberate TS error is introduced.
+  - Command (run from within `packages/task-search-ui`): `tsc -p tsconfig.json --noEmit`
 
 ### PM/TL tasks
 - Confirm desired enforcement level (package-only vs monorepo-wide).
@@ -83,10 +84,10 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 - Tag reviewer(s) for quick turnaround.
 
 ## 8) Definition of Done (DoD)
-- [ ] Typecheck script added and runnable locally.
+- [x] Type-check script added and runnable locally.
 - [ ] `noImplicitAny` is enforced for `task-search-ui` compilation.
-- [ ] Docs updated.
-- [ ] PR opened with plan + test plan artifacts.
+- [x] Docs updated.
+- [x] PR opened with plan + test plan artifacts.
 
 ## 9) Traceability (AC ↔ Tasks)
 | Acceptance Criteria | Implementation Tasks |
