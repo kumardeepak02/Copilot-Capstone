@@ -5,7 +5,7 @@
 ## 1) Testing Strategy
 
 ### Test levels
-- **Unit/Script-level validation:** Validate the new `typecheck` script execution and exit codes.
+- **Unit/Script-level validation:** Validate the new `type-check` script execution and exit codes.
 - **Config validation:** Validate that the TypeScript config used by the script enforces `noImplicitAny`.
 - **Regression (light):** Ensure existing test commands (Jest) still work and scripts do not conflict.
 
@@ -31,7 +31,7 @@
 ### TC-1: Script exists and is runnable
 - **Maps to:** AC-1
 - **Steps:**
-  1. Run the documented command (e.g., `npm run typecheck` at the intended scope).
+  1. Run the documented command (e.g., `npm run type-check` at the intended scope).
 - **Expected:** Command invokes `tsc --noEmit` (or equivalent) for `packages/task-search-ui`.
 
 ### TC-2: No emit artifacts
