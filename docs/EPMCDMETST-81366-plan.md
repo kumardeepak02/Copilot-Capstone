@@ -14,10 +14,10 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 - Add script(s) to run `tsc --noEmit` for `packages/task-search-ui`.
 - Ensure the command returns non-zero on TypeScript errors.
 - Ensure/enable `noImplicitAny: true` in the TS config used for the check (explicitly set if not present).
-- Update documentation to explain how to run the typecheck.
+- Update documentation to explain how to run the type-check.
 
 ### Out of scope
-- Broad refactors unrelated to making the typecheck pass.
+- Broad refactors unrelated to making the type-check pass.
 - Adding new linting/formatting rules.
 - CI pipeline YAML changes (unless separately requested).
 
@@ -56,7 +56,7 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
    - Confirm `noImplicitAny` effective.
    - Update config only if required.
 4. **Documentation update**
-   - Add `TypeScript typecheck` section with command(s) and expectations.
+   - Add `TypeScript type-check` section with command(s) and expectations.
 
 ### QA tasks
 - Verify script behavior:
@@ -66,7 +66,7 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 
 ### PM/TL tasks
 - Confirm desired enforcement level (package-only vs monorepo-wide).
-- Confirm DoD includes typecheck script execution in CI (if CI exists).
+- Confirm DoD includes type-check script execution in CI (if CI exists).
 
 ## 5) Milestones & Rough Estimates
 - Script + config verification: **0.5 day**
@@ -75,7 +75,7 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 
 ## 6) Risks & Mitigations
 - **Risk:** Existing TS errors appear when running `tsc` for the first time.
-  - **Mitigation:** Keep scope minimal—fix only issues required to make typecheck pass in `task-search-ui`.
+  - **Mitigation:** Keep scope minimal—fix only issues required to make type-check pass in `task-search-ui`.
 - **Risk:** Repo uses a different package manager and script conventions.
   - **Mitigation:** Follow existing repo scripts and lockfiles.
 
@@ -85,7 +85,7 @@ Today the UI package relies on Jest + Testing Library tests, but there is no ded
 
 ## 8) Definition of Done (DoD)
 - [x] Type-check script added and runnable locally.
-- [ ] `noImplicitAny` is enforced for `task-search-ui` compilation.
+- [x] `noImplicitAny` is enforced for `task-search-ui` compilation.
 - [x] Docs updated.
 - [x] PR opened with plan + test plan artifacts.
 
