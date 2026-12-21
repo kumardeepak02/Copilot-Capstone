@@ -61,7 +61,7 @@
 - **Maps to:** AC-5
 - **Steps:**
   1. Open updated documentation.
-  2. Follow steps exactly to run typecheck.
+  2. Follow steps exactly to run type-check.
 - **Expected:** Docs accurately reflect command location and expected outcomes.
 
 ## 3) Traceability (AC ↔ Tests)
